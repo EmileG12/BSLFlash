@@ -7,6 +7,7 @@ import { SuperadminRoute } from './components/SuperadminRoute'
 import { AdminPage } from './pages/AdminPage'
 import { BrowseDecksPage } from './pages/BrowseDecksPage'
 import { CreateDeckPage } from './pages/CreateDeckPage'
+import { DictionaryPage } from './pages/DictionaryPage'
 import { FlashcardPage } from './pages/FlashcardPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
@@ -32,6 +33,7 @@ function App() {
         <Route element={<AppLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/browse-decks" element={<BrowseDecksPage />} />
+          <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/create-decks" element={<CreateDeckPage />} />
           <Route path="/my-decks" element={<MyDecksPage />} />
           <Route path="/flashcards/:deckType/:categoryId" element={<ModeSelectPage />} />

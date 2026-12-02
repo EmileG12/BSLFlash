@@ -13,6 +13,8 @@ Custom React hooks, one doc file per hook.
 | [useAvailableDeckTags](./useAvailableDeckTags.md) | `src/hooks/useAvailableDeckTags.ts` | Fetches the tags in use on at least one published deck, for the Browse directory's filter chips. |
 | [useCategories](./useCategories.md) | `src/hooks/useCategories.ts` | Fetches the flashcard categories that have at least one word, filtered by vocabulary kind. |
 | [useCategoryInfo](./useCategoryInfo.md) | `src/hooks/useCategoryInfo.ts` | Looks up one category's or custom deck's display name and whether it's a vocabulary category. |
+| [useDictionaryCategories](./useDictionaryCategories.md) | `src/hooks/useDictionaryCategories.ts` | Fetches every active category of both kinds as one flat list, for the Dictionary page's filter chips. |
+| [useDictionaryWords](./useDictionaryWords.md) | `src/hooks/useDictionaryWords.ts` | Fetches every word with its categories, sign variants and resolved video URLs, for the Dictionary page. |
 | [useHoverDropdownMenu](./useHoverDropdownMenu.md) | `src/hooks/useHoverDropdownMenu.ts` | Open-state and hover/focus mechanics for a nav dropdown that opens on hover, shared by `CategoryMenu` and the Admin nav entry. |
 | [useInstallPrompt](./useInstallPrompt.md) | `src/hooks/useInstallPrompt.ts` | Reports whether the app can be installed as a PWA, captures the browser's one-tap install prompt, detects platform, and holds the install-banner dismissal flag. |
 | [useCustomDeckDetail](./useCustomDeckDetail.md) | `src/hooks/useCustomDeckDetail.ts` | Loads one owned deck's name, publish flag, word ids, and tag ids for the Edit deck modal. |

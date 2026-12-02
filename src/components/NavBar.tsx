@@ -110,6 +110,9 @@ export function NavBar() {
           <NavLink to="/browse-decks" className="navbar-brand">
             Browse Decks
           </NavLink>
+          <NavLink to="/dictionary" className="navbar-brand">
+            Dictionary
+          </NavLink>
           <AdminNavEntry />
         </div>
       </div>

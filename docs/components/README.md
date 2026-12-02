@@ -17,6 +17,12 @@ React components, one doc file per component.
 | [TagFilterChips](./TagFilterChips.md) | `src/components/TagFilterChips.tsx` | Multi-select (AND) tag chips for the Browse directory's filter bar. |
 | [TagPicker](./TagPicker.md) | `src/components/TagPicker.tsx` | Multi-select tag chips over every category, for tagging a deck in `EditDeckModal`. |
 | [TagChipList](./TagChipList.md) | `src/components/TagChipList.tsx` | Presentational multi-select tag chip row, shared by `TagFilterChips` and `TagPicker`. |
+| [DictionaryPage](./DictionaryPage.md) | `src/pages/DictionaryPage.tsx` | `/dictionary`: searchable, category-organised list of every word, with a detail modal per word. |
+| [DictionaryCategoryChips](./DictionaryCategoryChips.md) | `src/components/DictionaryCategoryChips.tsx` | Multi-select (AND) category chips for the Dictionary page's filter row. |
+| [DictionaryCategorySection](./DictionaryCategorySection.md) | `src/components/DictionaryCategorySection.tsx` | One category's heading and word buttons on the Dictionary page, including the muted "Uncategorized" bucket. |
+| [DictionaryWordButton](./DictionaryWordButton.md) | `src/components/DictionaryWordButton.tsx` | One word on the Dictionary page: hover shows its definition, click opens its detail modal. |
+| [DictionaryWordDetailModal](./DictionaryWordDetailModal.md) | `src/components/DictionaryWordDetailModal.tsx` | Dialog with a word's definition and each sign variant's videos. |
+| [DictionarySignVideo](./DictionarySignVideo.md) | `src/components/DictionarySignVideo.tsx` | Click-to-play sign video, and the "No video yet" placeholder (`DictionarySignVideoPlaceholder`). |
 | [ModeSelectPage](./ModeSelectPage.md) | `src/pages/ModeSelectPage.tsx` | Choose "Practice" or "10 Cards" for a category or custom deck. |
 | [SubCategoryChips](./SubCategoryChips.md) | `src/components/SubCategoryChips.tsx` | "Narrow by topic" chip picker, shown on `ModeSelectPage` for vocabulary categories only. |
 | [FlashcardPage](./FlashcardPage.md) | `src/pages/FlashcardPage.tsx` | "Practice" mode: an endless loop of random words, with no score. |
@@ -25,7 +31,7 @@ React components, one doc file per component.
 | [TableCard](./TableCard.md) | `src/components/TableCard.tsx` | Flush panel wrapper for admin data tables, with an optional toolbar band in the same shell. |
 | [ScorePill](./ScorePill.md) | `src/components/ScorePill.tsx` | Score badge ("Round: x/N \| Score: y/N") for fixed-length rounds, used by 10 Cards. |
 | [WordGuessCombobox](./WordGuessCombobox.md) | `src/components/WordGuessCombobox.tsx` | Searchable combobox over all words, used to guess the flashcard's word. |
-| [NavBar](./NavBar.md) | `src/components/NavBar.tsx` | Top nav bar (Home link, Categories/Vocabulary dropdowns, Create Decks/My Decks/Browse Decks links, role-gated Admin entry, Sign Out) shown on all authenticated pages. |
+| [NavBar](./NavBar.md) | `src/components/NavBar.tsx` | Top nav bar (Home link, Categories/Vocabulary dropdowns, Create Decks/My Decks/Browse Decks/Dictionary links, role-gated Admin entry, Sign Out) shown on all authenticated pages. |
 | [CategoryMenu](./CategoryMenu.md) | `src/components/CategoryMenu.tsx` | Hover-triggered nav dropdown listing flashcard categories; used twice by `NavBar` for Categories and Vocabulary. |
 | [MobileNavSheet](./MobileNavSheet.md) | `src/components/MobileNavSheet.tsx` | Hamburger-triggered slide-in nav menu for narrow screens, rendered by `NavBar` alongside the desktop bar. |
 | [InstallBanner](./InstallBanner.md) | `src/components/InstallBanner.tsx` | Dismissible mobile-only nudge to install the app as a PWA; one-tap install where the browser offers it, manual instructions otherwise. |
