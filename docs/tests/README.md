@@ -75,6 +75,11 @@ Running the browser suite requires Chromium: `npx playwright install chromium`.
 | [InstallBanner](./InstallBanner.md) | `src/components/InstallBanner.test.tsx` | [InstallBanner](../components/InstallBanner.md) |
 | [WordPicker](./WordPicker.md) | `src/components/WordPicker.test.tsx` | [WordPicker](../components/WordPicker.md) |
 | [WordPicker.browser](./WordPicker.browser.md) | `src/components/WordPicker.browser.test.tsx` | [WordPicker](../components/WordPicker.md) — real-browser popover-switch behavior |
+| [DictionaryPage](./DictionaryPage.md) | `src/pages/DictionaryPage.test.tsx` | [DictionaryPage](../components/DictionaryPage.md) — category sections, AND filter, search, sort, Clear, detail modal |
+| [DictionarySignVideo](./DictionarySignVideo.md) | `src/components/DictionarySignVideo.test.tsx` | [DictionarySignVideo](../components/DictionarySignVideo.md) |
+| [DictionaryWordButton](./DictionaryWordButton.md) | `src/components/DictionaryWordButton.test.tsx` | [DictionaryWordButton](../components/DictionaryWordButton.md) |
+| [useDictionaryWords](./useDictionaryWords.md) | `src/hooks/useDictionaryWords.test.ts` | [useDictionaryWords](../hooks/useDictionaryWords.md) |
+| [useDictionaryCategories](./useDictionaryCategories.md) | `src/hooks/useDictionaryCategories.test.ts` | [useDictionaryCategories](../hooks/useDictionaryCategories.md) |
 
 ## Shared helpers
 

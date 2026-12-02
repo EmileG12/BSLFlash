@@ -206,6 +206,9 @@ export function MobileNavSheet({ onSignOut }: MobileNavSheetProps) {
           <NavLink to="/browse-decks" className="mobile-nav-row" onClick={close}>
             Browse Decks
           </NavLink>
+          <NavLink to="/dictionary" className="mobile-nav-row" onClick={close}>
+            Dictionary
+          </NavLink>
           {!rolesLoading && isSuperadmin && <AdminDisclosure onNavigate={close} />}
           {!rolesLoading && !isSuperadmin && isAdmin && (
             <NavLink to="/admin" className="mobile-nav-row mobile-nav-row--admin" onClick={close}>
