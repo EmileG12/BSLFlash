@@ -1,4 +1,10 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(**/.env.backup*)",
+      "Edit(**/.env.backup*)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
