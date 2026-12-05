@@ -43,7 +43,7 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          supabase db push --db-url "$SUPABASE_DB_URL"
+          supabase db push --yes --db-url "$SUPABASE_DB_URL"
 
   deploy-production:
     if: github.ref == 'refs/heads/main'
@@ -60,7 +60,7 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          supabase db push --db-url "$SUPABASE_DB_URL"
+          supabase db push --yes --db-url "$SUPABASE_DB_URL"
 
       # Reminder only -- this job never runs the backup or freshness check
       # itself. Doing so would need production backup credentials (which

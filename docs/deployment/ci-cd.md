@@ -15,7 +15,7 @@ Runs on a push to `staging` or `main` that touches `supabase/migrations/**`, or 
 - `deploy-staging` (`if: github.ref == 'refs/heads/staging'`) — runs under the `staging` Environment.
 - `deploy-production` (`if: github.ref == 'refs/heads/main'`) — runs under the `production` Environment, which sits behind the required-reviewer approval gate (see [environments.md](./environments.md)).
 
-Both jobs run `supabase db push --db-url "$SUPABASE_DB_URL"`. See [environments.md](./environments.md) for why `--db-url` is used instead of `supabase link`, and why `SUPABASE_DB_URL` must be the pooler connection string.
+Both jobs run `supabase db push --yes --db-url "$SUPABASE_DB_URL"`. `--yes` answers the CLI's confirmation prompt, which a CI run has no terminal to answer; without it the push stops before applying anything. See [environments.md](./environments.md) for why `--db-url` is used instead of `supabase link`, and why `SUPABASE_DB_URL` must be the pooler connection string.
 
 `deploy-production` has one extra final step, "Remind to refresh the production backup". It writes a line to `$GITHUB_STEP_SUMMARY` telling the developer to run the freshness check and refresh the backup if it is stale. The step runs neither script and holds no production credentials. The reasoning is in [backups.md](./backups.md#why-nothing-runs-in-ci).
 
