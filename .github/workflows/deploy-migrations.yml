@@ -43,7 +43,7 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          supabase db push --db-url "$SUPABASE_DB_URL"
+          supabase db push --yes --db-url "$SUPABASE_DB_URL"
 
   deploy-production:
     if: github.ref == 'refs/heads/main'
@@ -60,4 +60,14 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          supabase db push --db-url "$SUPABASE_DB_URL"
+          supabase db push --yes --db-url "$SUPABASE_DB_URL"
+
+      # Reminder only -- this job never runs the backup or freshness check
+      # itself. Doing so would need production backup credentials (which
+      # can read every user and file) as CI secrets, and this repo is
+      # public: workflow logs and uploaded artifacts are readable by anyone,
+      # so any PII a backup job printed or uploaded would be exposed.
+      - name: Remind to refresh the production backup
+        run: |
+          echo "### :warning: Check your production backup" >> "$GITHUB_STEP_SUMMARY"
+          echo "Migrations were just deployed to production. Run \`node --env-file=.env.backup.prod scripts/check-backup-freshness.mjs prod <archive.zip>\` to see if your backup is stale, and \`node --env-file=.env.backup.prod scripts/backup-prod.mjs\` to refresh it if so. See each script's header comment for usage." >> "$GITHUB_STEP_SUMMARY"

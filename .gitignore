@@ -15,6 +15,15 @@ dist-ssr
 # Hook-written verification logs (read with grep/sed, never committed)
 .test-logs/
 
+# Production backups (scripts/backup-prod.mjs) -- real user PII, password
+# hashes, and video files. Never committed.
+backup/
+*.zip
+
+# Credentials for those scripts (loaded with node --env-file): DB URLs,
+# passwords, and service-role keys. Never committed.
+.env.backup*
+
 # Python artifacts from vendored skill scripts (.claude/skills/*/scripts/)
 __pycache__/
 *.pyc

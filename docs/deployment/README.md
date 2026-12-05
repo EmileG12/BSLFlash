@@ -13,6 +13,7 @@ How BSLFlash is hosted, deployed, and kept running — as opposed to `/docs`'s o
 - [environments.md](./environments.md) — GitHub Environments, secrets, and why they're split the way they are.
 - [ci-cd.md](./ci-cd.md) — the three GitHub Actions workflows.
 - [hosting.md](./hosting.md) — the two Supabase projects, Vercel, and the production bootstrap process.
+- [backups.md](./backups.md) — the production backup, freshness-check, and restore scripts.
 
 ## Why no self-hosting
 
