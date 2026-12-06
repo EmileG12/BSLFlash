@@ -1,6 +1,6 @@
 # CI/CD workflows
 
-Three GitHub Actions workflows, all under `.github/workflows/`.
+Two GitHub Actions workflows, all under `.github/workflows/`.
 
 ## `ci.yml`
 
@@ -20,9 +20,3 @@ Both jobs run `supabase db push --yes --db-url "$SUPABASE_DB_URL"`. `--yes` answ
 `deploy-production` has one extra final step, "Remind to refresh the production backup". It writes a line to `$GITHUB_STEP_SUMMARY` telling the developer to run the freshness check and refresh the backup if it is stale. The step runs neither script and holds no production credentials. The reasoning is in [backups.md](./backups.md#why-nothing-runs-in-ci).
 
 `workflow_dispatch` exists so the workflow can be run manually against a live project without needing an actual migration-file change to satisfy the path filter — useful the first time a brand-new hosted project needs its first migrations pushed, since nothing in `supabase/migrations/` changes on a day you're only setting up the project.
-
-## `keepalive-ping.yml`
-
-Runs every 3 days (`cron: "0 0 */3 * *"`) plus `workflow_dispatch`. Two jobs, `ping-staging` and `ping-production`, each a single `curl -sf -X POST` to that project's `rest/v1/rpc/keepalive_ping` using the repo secrets described in [environments.md](./environments.md). `-f` makes curl exit non-zero on any non-2xx response, so a failed ping fails the workflow run — which GitHub emails to the repo owner by default; no extra alerting is configured.
-
-Exists because Supabase's free tier auto-pauses a project after 7 days of inactivity, with no automatic wake-up (see [README.md](./README.md) for why self-hosting was rejected instead). Calls [`keepalive_ping()`](../rpc-functions/keepalive_ping.md) — a trivial RPC that reads from a Postgres system catalog table rather than computing a value or touching an app table — specifically because a bare health-check GET (hitting an endpoint without querying anything) has been reported not to reliably count as activity, and reading a catalog table keeps the ping decoupled from application schema changes. Runs every 3 days, comfortably under the 7-day threshold, so a missed run or two isn't a problem.

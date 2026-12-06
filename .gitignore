@@ -24,6 +24,10 @@ backup/
 # passwords, and service-role keys. Never committed.
 .env.backup*
 
+# Any other env file (.env.local is also covered by *.local above)
+.env
+.env.*
+
 # Python artifacts from vendored skill scripts (.claude/skills/*/scripts/)
 __pycache__/
 *.pyc

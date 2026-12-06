@@ -16,7 +16,7 @@ Each file is one `KEY=value` per line. `.gitignore` ignores `.env.backup*`. Sett
 
 The names are chosen so that Vite never loads them. Vite auto-loads `.env`, `.env.local`, `.env.[mode]`, and `.env.[mode].local`, so a name outside that set cannot leak into a frontend build. Each file covers one environment, so a command can load only one target's credentials. The backup never has the service-role key in its process, and a staging restore never has prod keys in it. `--env-file` is used rather than a script that sets variables, because a child process cannot modify its parent PowerShell's environment.
 
-`.claude/settings.json` denies Claude Code's file tools `Read` and `Edit` on `**/.env.backup*`. That stops the assistant reading or editing these files directly. It does not stop shell commands, so the files stay plaintext on disk.
+`.claude/settings.json` denies Claude Code's file tools `Read` and `Edit` on `**/.env` and `**/.env.*`, which covers these files. Permission rules don't bind shell commands, so the `.claude/hooks/block-env-file-access.mjs` hook denies any Bash or PowerShell command that names a `.env` file, including `node --env-file=...` (see [workflow-automation.md](../workflow-automation.md)). So the user runs every command that loads these files. Both are guards on the assistant only: the files stay plaintext on disk.
 
 | Variable | Used by | Purpose |
 |---|---|---|
