@@ -44,7 +44,7 @@ See [`/docs`](./docs/README.md) for the full hand-maintained wiki — architectu
 - **Data & routing:** TanStack Query, React Router
 - **PWA:** vite-plugin-pwa
 - **Backend:** Supabase (Postgres, Auth, RLS, RPC/Postgres functions, Storage)
-- **Hosting:** Vercel (frontend), Supabase (backend), GitHub Actions (CI, migrations, keep-alive) — details in [`docs/deployment/`](./docs/deployment/README.md)
+- **Hosting:** Vercel (frontend), Supabase (backend), GitHub Actions (CI, migrations) — details in [`docs/deployment/`](./docs/deployment/README.md)
 
 ## Running locally
 

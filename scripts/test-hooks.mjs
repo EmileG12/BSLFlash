@@ -263,6 +263,37 @@ describe('PR-merge gate', () => {
   )
 })
 
+describe('.env file gate', () => {
+  const gate = (command) =>
+    run('node', ['.claude/hooks/block-env-file-access.mjs'], {
+      input: JSON.stringify({ tool_name: 'Bash', tool_input: { command } }),
+    }).out
+  const denied = (command) => gate(command).includes('"permissionDecision":"deny"')
+
+  check('denies cat .env.local', denied('cat .env.local'))
+  check('denies a quoted .env path', denied('cat ".env.local"'))
+  check('denies Get-Content on a backup env file', denied('Get-Content .env.backup.prod'))
+  check('denies running a script with --env-file', denied('node --env-file=.env.backup.prod x.mjs'))
+  check('denies a .env glob', denied('ls .env*'))
+  check('denies a bare .env', denied('grep KEY .env'))
+  check('allows process.env in a search', gate('grep -rn process.env.FOO src').trim() === '')
+  check('allows import.meta.env', gate('echo import.meta.env').trim() === '')
+  check('allows a commit message mentioning .env', gate('git commit -m "ignore .env files"').trim() === '')
+  check(
+    'allows add-then-commit with a message mentioning .env',
+    gate('git add -A && git commit -m "ignore .env files"').trim() === '',
+  )
+  check('denies a read chained after a commit', denied('git commit -m x && cat .env.local'))
+  check('denies a *.local glob', denied('cat *.local'))
+  check(
+    'denies a PowerShell read',
+    run('node', ['.claude/hooks/block-env-file-access.mjs'], {
+      input: JSON.stringify({ tool_name: 'PowerShell', tool_input: { command: 'Get-Content .env' } }),
+    }).out.includes('"permissionDecision":"deny"'),
+  )
+  check('allows an unrelated command', gate('git status').trim() === '')
+})
+
 describe('left the repo as it found it', () => {
   check('HEAD unchanged', run('git', ['rev-parse', 'HEAD']).out.trim() === headBefore)
   check(
